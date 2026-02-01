@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم | مدونة احترافية</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+          colors: {
+            dark: '#0a0a0a',
+            card: '#111111',
+            accent: '#ff4545',
+            muted: '#6b7280',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-dark text-white font-cairo">
+  <header class="bg-card border-b border-gray-800 sticky top-0 z-50 backdrop-blur-lg bg-opacity-90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a class="text-2xl font-black text-accent tracking-tight" href="/">PRO BLOG</a>
+        <nav class="flex gap-6">
+          <a class="text-gray-300 hover:text-white transition" href="/">الرئيسية</a>
+          <a class="text-gray-300 hover:text-white transition" href="/about">من نحن</a>
+          <a class="text-gray-300 hover:text-white transition" href="/contact">اتصل بنا</a>
+          <a class="text-gray-300 hover:text-white transition" href="/privacy-policy">سياسة الخصوصية</a>
+          <a class="text-accent font-bold" href="/admin-secret">لوحة التحكم</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <h1 class="text-4xl font-black mb-8 text-center bg-gradient-to-r from-accent to-orange-500 bg-clip-text text-transparent">
+        لوحة التحكم
+      </h1>
+
+      <% if (message) { %>
+        <div class="bg-green-900/50 border border-green-500/50 text-green-300 px-6 py-4 rounded-lg mb-8">
+          <%= message %>
+        </div>
+      <% } %>
+
+      <% if (error) { %>
+        <div class="bg-red-900/50 border border-red-500/50 text-red-300 px-6 py-4 rounded-lg mb-8">
+          <%= error %>
+        </div>
+      <% } %>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Generate Preview -->
+        <section class="bg-card rounded-2xl border border-gray-800 p-6">
+          <h2 class="text-2xl font-bold mb-6 text-accent">توليد مقال فوري</h2>
+          <form method="post" action="/admin-secret/generate-preview" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium mb-2">عنوان المقال</label>
+              <input class="w-full px-4 py-3 bg-dark border border-gray-700 rounded-lg focus:border-accent focus:outline-none transition" type="text" name="title" placeholder="اكتب عنوان المقال..." required />
+            </div>
+            <button class="w-full bg-accent text-white py-3 rounded-lg font-semibold hover:bg-red-600 transition" type="submit">توليد وعرض</button>
+          </form>
+
+          <% if (preview) { %>
+            <div class="mt-6 p-4 bg-dark rounded-lg border border-gray-700">
+              <p class="text-sm text-muted mb-2">Slug: <%= preview.slug %></p>
+              <% if (preview.featuredImage) { %>
+                <img src="<%= preview.featuredImage %>" alt="<%= preview.title %>" class="w-full rounded-lg mb-4">
+              <% } %>
+              <% if (preview.description) { %>
+                <p class="text-sm text-accent mb-2">Meta Description: <%= preview.description %></p>
+              <% } %>
+              <div class="text-xs text-gray-400 whitespace-pre-wrap overflow-x-auto bg-black/50 p-3 rounded max-h-96 overflow-y-auto">
+                <%- preview.html %>
+              </div>
+            </div>
+          <% } %>
+        </section>
+
+        <!-- Schedule Titles -->
+        <section class="bg-card rounded-2xl border border-gray-800 p-6">
+          <h2 class="text-2xl font-bold mb-6 text-accent">جدولة عناوين</h2>
+          <form method="post" action="/admin-secret/schedule" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium mb-2">اكتب كل عنوان في سطر</label>
+              <textarea class="w-full px-4 py-3 bg-dark border border-gray-700 rounded-lg focus:border-accent focus:outline-none transition resize-none" name="titles" rows="8" placeholder="عنوان 1&#10;عنوان 2&#10;..." required></textarea>
+            </div>
+            <button class="w-full bg-accent text-white py-3 rounded-lg font-semibold hover:bg-red-600 transition" type="submit">إضافة للجدولة</button>
+          </form>
+        </section>
+      </div>
+
+      <!-- Settings & Niche -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
+        <section class="bg-card rounded-2xl border border-gray-800 p-6">
+          <h2 class="text-2xl font-bold mb-6 text-accent">اختيار المجال</h2>
+          <form method="post" action="/admin-secret/niche" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium mb-2">المجال</label>
+              <select class="w-full px-4 py-3 bg-dark border border-gray-700 rounded-lg focus:border-accent focus:outline-none transition" name="niche">
+                <option value="tech" <%= niche === 'tech' ? 'selected' : '' %>>تقنية</option>
+                <option value="health" <%= niche === 'health' ? 'selected' : '' %>>صحة</option>
+                <option value="business" <%= niche === 'business' ? 'selected' : '' %>>أعمال</option>
+                <option value="sports" <%= niche === 'sports' ? 'selected' : '' %>>رياضة</option>
+                <option value="travel" <%= niche === 'travel' ? 'selected' : '' %>>سفر</option>
+                <option value="food" <%= niche === 'food' ? 'selected' : '' %>>طعام</option>
+                <option value="fashion" <%= niche === 'fashion' ? 'selected' : '' %>>أزياء</option>
+                <option value="gaming" <%= niche === 'gaming' ? 'selected' : '' %>>ألعاب</option>
+              </select>
+            </div>
+            <button class="w-full bg-accent text-white py-3 rounded-lg font-semibold hover:bg-red-600 transition" type="submit">حفظ المجال</button>
+          </form>
+        </section>
+
+        <section class="bg-card rounded-2xl border border-gray-800 p-6">
+          <h2 class="text-2xl font-bold mb-6 text-accent">إعدادات النشر</h2>
+          <form method="post" action="/admin-secret/settings" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium mb-2">عدد المقالات في اليوم</label>
+              <input class="w-full px-4 py-3 bg-dark border border-gray-700 rounded-lg focus:border-accent focus:outline-none transition" type="number" name="dailyLimit" value="<%= settings.dailyLimit %>" min="0" required />
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2">مدة الجدولة (أيام)</label>
+              <input class="w-full px-4 py-3 bg-dark border border-gray-700 rounded-lg focus:border-accent focus:outline-none transition" type="number" name="scheduleDays" value="<%= settings.scheduleDays %>" min="0" required />
+            </div>
+            <button class="w-full bg-accent text-white py-3 rounded-lg font-semibold hover:bg-red-600 transition" type="submit">حفظ الإعدادات</button>
+          </form>
+        </section>
+      </div>
+
+      <!-- Queue -->
+      <section class="bg-card rounded-2xl border border-gray-800 p-6 mt-8">
+        <h2 class="text-2xl font-bold mb-6 text-accent">قائمة الانتظار</h2>
+        <% if (!queue || queue.length === 0) { %>
+          <p class="text-muted">قائمة الانتظار فارغة.</p>
+        <% } else { %>
+          <ol class="space-y-2">
+            <% queue.forEach(function(item){ %>
+              <li class="flex items-center gap-3 p-3 bg-dark rounded-lg border border-gray-700">
+                <span class="text-accent">▶</span>
+                <span><%= item.title %></span>
+              </li>
+            <% }) %>
+          </ol>
+        <% } %>
+      </section>
+
+      <!-- Published Posts -->
+      <section class="bg-card rounded-2xl border border-gray-800 p-6 mt-8">
+        <h2 class="text-2xl font-bold mb-6 text-accent">المقالات المنشورة</h2>
+        <% if (!published || published.length === 0) { %>
+          <p class="text-muted">لا توجد مقالات منشورة.</p>
+        <% } else { %>
+          <div class="space-y-4">
+            <% (published || []).forEach(function(post){ %>
+              <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 bg-dark rounded-lg border border-gray-700">
+                <div class="flex-1">
+                  <h3 class="font-bold mb-1"><%= post.title %></h3>
+                  <p class="text-sm text-muted"><%= new Date(post.publishedAt).toLocaleString('ar') %></p>
+                </div>
+                <div class="flex gap-2">
+                  <a href="/post/<%= post.slug %>" target="_blank" class="px-4 py-2 bg-accent text-white rounded-lg font-semibold hover:bg-red-600 transition">عرض</a>
+                  <form method="post" action="/admin-secret/delete-post/<%= post.id %>" class="inline">
+                    <button type="submit" onclick="return confirm('متأكد من الحذف؟');" class="px-4 py-2 bg-red-900/50 text-red-300 rounded-lg font-semibold hover:bg-red-900 transition">حذف</button>
+                  </form>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+        <% } %>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

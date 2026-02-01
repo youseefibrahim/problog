@@ -1,0 +1,9 @@
+<footer class="bg-card border-t border-gray-800 py-12 mt-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <p class="text-muted">© <%= new Date().getFullYear() %> مدونة احترافية • جميع الحقوق محفوظة</p>
+  </div>
+
+  <% if (process.env.MONETAG_FOOTER_SCRIPT) { %>
+    <%- process.env.MONETAG_FOOTER_SCRIPT %>
+  <% } %>
+</footer>

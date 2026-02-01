@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>من نحن | مدونة احترافية</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+          colors: {
+            dark: '#0a0a0a',
+            card: '#111111',
+            accent: '#ff4545',
+            muted: '#6b7280',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-dark text-white font-cairo">
+  <header class="bg-card border-b border-gray-800 sticky top-0 z-50 backdrop-blur-lg bg-opacity-90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a class="text-2xl font-black text-accent tracking-tight" href="/">PRO BLOG</a>
+        <nav class="flex gap-6">
+          <a class="text-gray-300 hover:text-white transition" href="/">الرئيسية</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="text-4xl font-black mb-8 text-center bg-gradient-to-r from-accent to-orange-500 bg-clip-text text-transparent">
+        من نحن
+      </h1>
+
+      <div class="bg-card rounded-2xl border border-gray-800 p-8 space-y-6 text-gray-300 leading-relaxed">
+        <section class="text-center">
+          <div class="text-6xl mb-6">🚀</div>
+          <h2 class="text-3xl font-bold text-white mb-4">مدونة احترافية</h2>
+          <p class="text-xl">منصتك الأولى للمحتوى المتميز والمحدث يوميًا</p>
+        </section>
+
+        <section>
+          <h3 class="text-2xl font-bold text-white mb-4">رؤيتنا</h3>
+          <p>نسعى لتقديم محتوى عالي الجودة يخدم اهتمامات القراء في مختلف المجالات، مع التركيز على الدقة والتحديث المستمر.</p>
+        </section>
+
+        <section>
+          <h3 class="text-2xl font-bold text-white mb-4">رسالتنا</h3>
+          <p>توفير مصدر موثوق للمعلومات المفيدة والمقالات المتخصصة التي تساعد القراء على تطوير معرفتهم ومهاراتهم.</p>
+        </section>
+
+        <section>
+          <h3 class="text-2xl font-bold text-white mb-4">ما نميزنا</h3>
+          <ul class="list-disc list-inside space-y-2">
+            <li>محتوى أصلي ومتكامل</li>
+            <li>تحديثات يومية منتظمة</li>
+            <li>تغطية شاملة للمواضيع المهمة</li>
+            <li>فريق من المحترفين المتخصصين</li>
+            <li>التزام بالجودة والدقة</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3 class="text-2xl font-bold text-white mb-4">فريقنا</h3>
+          <p>نعمل بفريق من الكتاب والمحررين المتخصصين في مختلف المجالات، لضمان تقديم أفضل محتوى يلبي احتياجات القراء.</p>
+        </section>
+
+        <section>
+          <h3 class="text-2xl font-bold text-white mb-4">تواصل معنا</h3>
+          <p>نحن سعداء بالتواصل مع قرائنا ومتابعينا. لا تتردد في مشاركة آرائكك واقتراحاتك معنا.</p>
+          <div class="mt-4">
+            <a href="/contact" class="inline-flex items-center gap-2 bg-accent text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-600 transition">
+              اتصل بنا
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-card border-t border-gray-800 py-12 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="text-muted">© <%= new Date().getFullYear() %> مدونة احترافية • جميع الحقوق محفوظة</p>
+    </div>
+  </footer>
+</body>
+</html>

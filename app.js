@@ -16,6 +16,16 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json({ limit: '1mb' }));
 
+const ready = initDb().then(() => {
+  if (String(process.env.ENABLE_CRON || '').toLowerCase() === 'true' && !process.env.VERCEL) {
+    startPublisherCron();
+  }
+});
+
+app.use((req, res, next) => {
+  ready.then(() => next()).catch(next);
+});
+
 app.use(
   session({
     name: 'blog_admin',
@@ -48,14 +58,17 @@ app.use((err, req, res, next) => {
 
 const port = Number(process.env.PORT || 3000);
 
-initDb()
-  .then(() => {
-    startPublisherCron();
-    app.listen(port, () => {
-      console.log(`Server running on http://localhost:${port}`);
+if (require.main === module) {
+  ready
+    .then(() => {
+      app.listen(port, () => {
+        console.log(`Server running on http://localhost:${port}`);
+      });
+    })
+    .catch((err) => {
+      console.error('Failed to start app:', err);
+      process.exit(1);
     });
-  })
-  .catch((err) => {
-    console.error('Failed to start app:', err);
-    process.exit(1);
-  });
+}
+
+module.exports = app;

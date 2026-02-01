@@ -1,0 +1,16 @@
+<header class="bg-card border-b border-gray-800 sticky top-0 z-50 backdrop-blur-lg bg-opacity-90">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      <a class="text-2xl font-black text-accent tracking-tight" href="/">PRO BLOG</a>
+      <nav class="flex gap-6">
+        <a class="text-gray-300 hover:text-white transition" href="/">الرئيسية</a>
+        <a class="text-gray-300 hover:text-white transition" href="/about">من نحن</a>
+        <a class="text-gray-300 hover:text-white transition" href="/contact">اتصل بنا</a>
+        <a class="text-gray-300 hover:text-white transition" href="/privacy-policy">سياسة الخصوصية</a>
+        <% if (typeof showAdminLink !== 'undefined' && showAdminLink) { %>
+          <a class="text-accent font-bold" href="/admin-secret">لوحة التحكم</a>
+        <% } %>
+      </nav>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body class="bg-dark text-white font-cairo">
+  <%- include('partials/header', { showAdminLink: true }) %>
+
+  <main class="min-h-screen">
+    <!-- Hero -->
+    <section class="relative py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-dark via-card to-dark">
+      <div class="max-w-7xl mx-auto text-center">
+        <h1 class="text-5xl sm:text-6xl lg:text-7xl font-black mb-6 bg-gradient-to-r from-accent to-orange-500 bg-clip-text text-transparent">
+          مرحبًا بك في<br>المدونة الاحترافية
+        </h1>
+        <p class="text-xl sm:text-2xl text-gray-400 max-w-2xl mx-auto">
+          مقالات حصرية ومحدثة يوميًا في مجالك المفضل
+        </p>
+      </div>
+    </section>
+
+    <!-- Posts Grid -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <% if (posts && posts.length > 0) { %>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <% posts.forEach(function(post){ %>
+              <article class="group bg-card rounded-2xl overflow-hidden border border-gray-800 hover:border-accent transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-accent/20">
+                <% if (post.featuredImage) { %>
+                  <div class="aspect-video overflow-hidden">
+                    <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="<%= post.featuredImage %>" alt="<%= post.title %>" loading="lazy">
+                  </div>
+                <% } else { %>
+                  <div class="aspect-video bg-gradient-to-br from-accent/20 to-orange-500/20 flex items-center justify-center">
+                    <span class="text-4xl text-accent">📸</span>
+                  </div>
+                <% } %>
+                <div class="p-6">
+                  <h2 class="text-xl font-bold mb-3 line-clamp-2 group-hover:text-accent transition">
+                    <%= post.title %>
+                  </h2>
+                  <p class="text-muted text-sm mb-4">
+                    <%= new Date(post.publishedAt).toLocaleDateString('ar', { year: 'numeric', month: 'long', day: 'numeric' }) %>
+                  </p>
+                  <a href="/post/<%= post.slug %>" class="inline-flex items-center gap-2 bg-accent text-white px-5 py-2 rounded-lg font-semibold hover:bg-red-600 transition">
+                    اقرأ المزيد
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H7M17 7V17" />
+                    </svg>
+                  </a>
+                </div>
+              </article>
+            <% }) %>
+          </div>
+        <% } else { %>
+          <div class="text-center py-24">
+            <div class="text-6xl mb-4">📝</div>
+            <h3 class="text-2xl font-bold mb-2">لا توجد مقالات بعد</h3>
+            <p class="text-muted">قريبًا ستجد هنا محتوى حصري!</p>
+          </div>
+        <% } %>
+      </div>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+  
+  <!-- Monetag Body Script -->
+  <% if (process.env.MONETAG_BODY_SCRIPT) { %>
+    <%- process.env.MONETAG_BODY_SCRIPT %>
+  <% } %>
+</body>
+</html>

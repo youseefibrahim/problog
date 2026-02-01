@@ -1,0 +1,49 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= typeof title !== 'undefined' ? title : 'مدونة احترافية' %></title>
+<% if (typeof description !== 'undefined' && description) { %>
+<meta name="description" content="<%= description %>">
+<% } %>
+<% if (typeof ogTitle !== 'undefined' && ogTitle) { %>
+<meta property="og:title" content="<%= ogTitle %>">
+<% } %>
+<% if (typeof ogDescription !== 'undefined' && ogDescription) { %>
+<meta property="og:description" content="<%= ogDescription %>">
+<% } %>
+<% if (typeof ogImage !== 'undefined' && ogImage) { %>
+<meta property="og:image" content="<%= ogImage %>">
+<% } %>
+<% if (typeof ogUrl !== 'undefined' && ogUrl) { %>
+<meta property="og:url" content="<%= ogUrl %>">
+<% } %>
+<% if (typeof ogType !== 'undefined' && ogType) { %>
+<meta property="og:type" content="<%= ogType %>">
+<% } %>
+
+<% if (process.env.MONETAG_VERIFICATION_CODE) { %>
+<meta name="monetag-verification" content="<%= process.env.MONETAG_VERIFICATION_CODE %>">
+<% } %>
+
+<% if (process.env.MONETAG_HEAD_SCRIPT) { %>
+<%- process.env.MONETAG_HEAD_SCRIPT %>
+<% } %>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+        colors: {
+          dark: '#0a0a0a',
+          card: '#111111',
+          accent: '#ff4545',
+          muted: '#6b7280'
+        }
+      }
+    }
+  }
+</script>
